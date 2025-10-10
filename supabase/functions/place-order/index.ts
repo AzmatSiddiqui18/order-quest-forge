@@ -435,13 +435,16 @@ serve(async (req) => {
     console.log(`Total Price: $${totalPrice}`);
     console.log(`Items: ${items.length}`);
 
+    // Initialize data structures if needed
+    initializeDataStructures();
+
     // Store in Hash Table (O(1) insertion)
-    console.log("\n--- HASH TABLE OPERATION ---\");
+    console.log("\n--- HASH TABLE OPERATION ---");
     orderHashTable.insert(orderId, order);
     orderHashTable.getStats();
 
     // Store in AVL Tree (O(log n) insertion with auto-balancing)
-    console.log("\n--- AVL TREE OPERATION ---\");
+    console.log("\n--- AVL TREE OPERATION ---");
     orderAVLTree.insert(order);
 
     console.log("=".repeat(80) + "\n");
@@ -460,7 +463,7 @@ serve(async (req) => {
   } catch (error) {
     console.error("Error placing order:", error);
     return new Response(
-      JSON.stringify({ success: false, error: error.message }),
+      JSON.stringify({ success: false, error: error instanceof Error ? error.message : 'Unknown error' }),
       { 
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         status: 400,
