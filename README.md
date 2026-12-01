@@ -1,5 +1,11 @@
 <div align="center">
 
+<img src="./assets/order-quest-forge-banner.svg" alt="OrderQuest project banner" width="100%"/>
+
+</div>
+
+<div align="center">
+
 # OrderQuest
 
 **A storefront prototype that makes data structures part of the order flow.**
