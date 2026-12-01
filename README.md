@@ -33,6 +33,12 @@
 
 **Scope:** both structures are in-memory inside the Edge Function. Authentication is simulated, products are local, and no real payment processor or durable order database is implemented.
 
+## Storefront preview
+
+![OrderQuest local storefront](./screenshots/homepage.png)
+
+The screenshot shows the local catalogue experience. Checkout remains a prototype and requires the configured Edge Function for order submission.
+
 ## Run locally
 
 **Requirements:** Node.js 18+, npm. Supabase CLI is only needed for the Edge Function.
